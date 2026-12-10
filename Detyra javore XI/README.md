@@ -1,43 +1,38 @@
 # Java XI — Katalogu i parë me React
 
-## Çfarë mëson
-
-JSX, komponentë, props, key dhe useState.
-
-Referencë tematike: kap. 11 (bazat) të librit.
-
-## Skenari
-
-Rindërto një katalog të vogël si komponentë React, duke ruajtur sjelljen që tashmë kupton në JS.
-
-## Kërkesat për studentin
-
-1. Krijo projekt Vite me template react (JavaScript); ndiq udhëzuesin e konfigurimit.
-2. Krijo App, ActivityCard dhe FilterBar; dërgo të dhënat përmes props.
-3. Shto kërkim si input i kontrolluar me useState; filtro listën gjatë render-it.
-4. Përdor key={activity.id}; shfaq numrin e rezultateve dhe gjendjen bosh.
-5. Mos përdor querySelector, innerHTML ose ndryshim manual të DOM brenda komponentëve.
-
-## Rastet e pranimit
-
-- [ ] Në nisje shfaqen tetë aktivitete.
-- [ ] Kërkimi "POSTER" jep një kartë; "zzzz" jep gjendjen bosh.
-- [ ] Ndryshimi i një objekti në data.js ndryshon kartën përkatëse pa ndryshim në komponent.
 
 
+Ndërtova një katalog aktivitetesh me React dhe Vite. Projekti ka tre komponentë:
 
-## Dorëzimi dhe GitHub
+- App: mban gjendjen e kërkimit me `useState` dhe filtron listën gjatë render-it.
+- ActivityCard: shfaq një aktivitet (titulli, kategoria, çmimi, vendet e lira) që e merr përmes props.
+- FilterBar: fusha e kërkimit si input i kontrolluar dhe numri i rezultateve.
 
-Puno në JavaXI/ të repository-t individual. Dorëzo kodin, asetet lokale dhe README.md me: çfarë realizove, hapat e hapjes, hyrje → rezultat i pritur → rezultat i marrë për testet, përgjigjen e reflektimit dhe deklarimin e AI/burimeve. Për React dorëzo edhe package.json dhe lockfile; mos dorëzo node_modules/ ose dist/.
+Listat shfaqen me `key={activity.id}`. Kur kërkimi nuk gjen asgjë, shfaqet mesazhi për rezultat bosh. Kodi nuk përdor `querySelector`, `innerHTML` ose ndryshim manual të DOM.
 
-Nga rrënja e repository-t:
+## Hapat e hapjes
+ Hap terminalin në këtë dosje. `npm install` `npm run dev` Hap adresën që tregon Vite (p.sh. http://127.0.0.1:5173/). 
+Për kontroll prodhimi: `npm run build`.
 
-```sh
-git status
-git add JavaXI
-git commit -m "JavaXI: realizimi dhe testet"
-git push
-```
+## Testet
+
+| Hyrja | Rezultati i pritur | Rezultati i marrë |
+|---|---|---|
+| Hapja e faqes pa kërkim | Shfaqen 8 aktivitete | Shfaqen 8 aktivitete, "Rezultate: 8" |
+| Kërkimi "POSTER" | Shfaqet 1 kartë | Shfaqet vetëm "Poster me tipografi" |
+| Kërkimi "zzzz" | Gjendja bosh | Shfaqet "Asnjë aktivitet nuk përputhet me kërkimin." |
+| Ndryshimi i `price` te `data.js` (5 → 15) | Karta përkatëse ndryshon pa ndryshuar komponentin | Karta "Riparo biçikletën" tregoi 15 € |
+
+## Reflektimi
+## Reflektimi
+
+Në versionin me JavaScript të thjeshtë duhej ta gjeja elementin me `querySelector`, ta fshija listën dhe ta ndërtoja përsëri me dorë sa herë ndryshonte kërkimi. Me React përshkruaj vetëm si duhet të duket faqja për një gjendje të caktuar, dhe React e përditëson DOM-in vetë. Kur ndryshon `search`, komponenti rishfaqet dhe lista filtrohet përsëri.
+
+Mësova që të dhënat rrjedhin nga prindi te fëmijët përmes props. `ActivityCard` nuk di asgjë për kërkimin, vetëm shfaq aktivitetin që i jepet. Për këtë arsye, kur ndryshova një çmim te `data.js`, karta u përditësua pa prekur komponentin. Kuptova gjithashtu pse duhet `key={activity.id}`: React i dallon kartat me të kur lista ndryshon.
 
 
+## Deklarimi i AI dhe burimeve
 
+- Komponentët `App`, `ActivityCard` dhe `FilterBar` i shkrova me ndihmën e Claude (AI). Kodin e lexova dhe e testova vetë.
+- Claude më ndihmoi edhe me gabimet e terminalit (npm në PowerShell, dosja e gabuar).
+- Burime të tjera: [p.sh. libri, kap. 11; ose "asnjë"].
